@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Program Files/nodejs/**)",
+      "Read(//c/Users/c75406/AppData/Roaming/npm/**)",
+      "Bash(command -v npm)",
+      "WebFetch(domain:arduino.github.io)"
+    ]
+  }
+}

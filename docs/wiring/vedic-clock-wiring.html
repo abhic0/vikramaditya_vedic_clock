@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vedic Clock — Wiring Diagram</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background:#0e1116; color:#e6e6e6; margin:0; padding:24px; }
+  h1 { color:#ffb24d; margin:0 0 4px; }
+  .sub { color:#9aa4b2; margin:0 0 20px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  svg { background:#11151c; border:1px solid #222b38; border-radius:10px; width:100%; height:auto; }
+  table { border-collapse:collapse; width:100%; margin-top:24px; font-size:14px; }
+  th,td { border:1px solid #2a3340; padding:8px 10px; text-align:left; }
+  th { background:#1a2230; color:#ffb24d; }
+  td.c { font-family:ui-monospace, Menlo, Consolas, monospace; }
+  .note { background:#1a2230; border-left:4px solid #ffb24d; padding:12px 16px; margin-top:20px; border-radius:6px; }
+  .pill { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin-right:6px; }
+  code { background:#1a2230; padding:1px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Vikramaditya Vedic Clock — Wiring</h1>
+  <p class="sub">ESP32-WROOM-32 DevKitC · 2.4&quot; ST7789 TFT + EC11 encoder combo module (single 12-pin header)</p>
+
+  <svg viewBox="0 0 1040 560" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="13">
+    <!-- ESP32 -->
+    <rect x="120" y="60" width="200" height="440" rx="8" fill="#16202e" stroke="#3a4a60"/>
+    <text x="220" y="86" fill="#ffb24d" text-anchor="middle" font-size="15">ESP32-WROOM-32</text>
+    <!-- ESP32 pins (right side) -->
+    <text x="310" y="120" fill="#cfd8e3" text-anchor="end">GPIO18</text>
+    <text x="310" y="150" fill="#cfd8e3" text-anchor="end">GPIO23</text>
+    <text x="310" y="180" fill="#cfd8e3" text-anchor="end">GPIO4</text>
+    <text x="310" y="210" fill="#cfd8e3" text-anchor="end">GPIO2</text>
+    <text x="310" y="240" fill="#cfd8e3" text-anchor="end">GPIO5</text>
+    <text x="310" y="270" fill="#cfd8e3" text-anchor="end">GPIO15</text>
+    <text x="310" y="300" fill="#cfd8e3" text-anchor="end">GPIO25</text>
+    <text x="310" y="330" fill="#cfd8e3" text-anchor="end">GPIO26</text>
+    <text x="310" y="360" fill="#cfd8e3" text-anchor="end">GPIO27</text>
+    <text x="310" y="390" fill="#cfd8e3" text-anchor="end">GPIO33</text>
+    <text x="310" y="430" fill="#cfd8e3" text-anchor="end">3V3</text>
+    <text x="310" y="460" fill="#cfd8e3" text-anchor="end">GND</text>
+
+    <!-- Combo module -->
+    <rect x="700" y="60" width="240" height="440" rx="8" fill="#16202e" stroke="#3a4a60"/>
+    <text x="820" y="86" fill="#ffb24d" text-anchor="middle" font-size="15">TFT + EC11 Module</text>
+    <text x="712" y="120" fill="#cfd8e3">scl  (clock)</text>
+    <text x="712" y="150" fill="#cfd8e3">sda  (data/MOSI)</text>
+    <text x="712" y="180" fill="#cfd8e3">res</text>
+    <text x="712" y="210" fill="#cfd8e3">dc</text>
+    <text x="712" y="240" fill="#cfd8e3">cs</text>
+    <text x="712" y="270" fill="#cfd8e3">blk  (backlight)</text>
+    <text x="712" y="300" fill="#cfd8e3">a    (encoder)</text>
+    <text x="712" y="330" fill="#cfd8e3">b    (encoder)</text>
+    <text x="712" y="360" fill="#cfd8e3">push (enc. switch)</text>
+    <text x="712" y="390" fill="#cfd8e3">K0   (button)</text>
+    <text x="712" y="430" fill="#cfd8e3">vcc</text>
+    <text x="712" y="460" fill="#cfd8e3">gnd</text>
+
+    <!-- Wires -->
+    <line x1="312" y1="116" x2="700" y2="116" stroke="#7bdc8a" stroke-width="2"/>
+    <line x1="312" y1="146" x2="700" y2="146" stroke="#7bdc8a" stroke-width="2"/>
+    <line x1="312" y1="176" x2="700" y2="176" stroke="#7bdc8a" stroke-width="2"/>
+    <line x1="312" y1="206" x2="700" y2="206" stroke="#7bdc8a" stroke-width="2"/>
+    <line x1="312" y1="236" x2="700" y2="236" stroke="#7bdc8a" stroke-width="2"/>
+    <line x1="312" y1="266" x2="700" y2="266" stroke="#c08bff" stroke-width="2"/>
+    <line x1="312" y1="296" x2="700" y2="296" stroke="#4da3ff" stroke-width="2"/>
+    <line x1="312" y1="326" x2="700" y2="326" stroke="#4da3ff" stroke-width="2"/>
+    <line x1="312" y1="356" x2="700" y2="356" stroke="#4da3ff" stroke-width="2"/>
+    <line x1="312" y1="386" x2="700" y2="386" stroke="#ffd24d" stroke-width="2"/>
+    <line x1="312" y1="426" x2="700" y2="426" stroke="#ff5a5a" stroke-width="2"/>
+    <line x1="312" y1="456" x2="700" y2="456" stroke="#9aa4b2" stroke-width="2"/>
+  </svg>
+
+  <table>
+    <tr><th>Module pin</th><th>Meaning</th><th>ESP32</th><th>Wire</th></tr>
+    <tr><td class="c">scl</td><td>SPI clock (this is the SCK — there is no separate "SCK" pin)</td><td class="c">GPIO18</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">sda</td><td>SPI data in (MOSI)</td><td class="c">GPIO23</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">res</td><td>reset</td><td class="c">GPIO4</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">dc</td><td>data / command</td><td class="c">GPIO2</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">cs</td><td>chip select</td><td class="c">GPIO5</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">blk</td><td>backlight</td><td class="c">GPIO15</td><td><span class="pill" style="background:#c08bff"></span>PWM</td></tr>
+    <tr><td class="c">a</td><td>encoder A</td><td class="c">GPIO25</td><td><span class="pill" style="background:#4da3ff"></span>encoder</td></tr>
+    <tr><td class="c">b</td><td>encoder B</td><td class="c">GPIO26</td><td><span class="pill" style="background:#4da3ff"></span>encoder</td></tr>
+    <tr><td class="c">push</td><td>encoder switch → <b>Enter</b></td><td class="c">GPIO27</td><td><span class="pill" style="background:#4da3ff"></span>encoder</td></tr>
+    <tr><td class="c">K0</td><td>button → <b>Back</b> (short) / <b>Home</b> (long-press)</td><td class="c">GPIO33</td><td><span class="pill" style="background:#ffd24d"></span>button</td></tr>
+    <tr><td class="c">vcc</td><td>power</td><td class="c">3V3</td><td><span class="pill" style="background:#ff5a5a"></span>power</td></tr>
+    <tr><td class="c">gnd</td><td>ground</td><td class="c">GND</td><td><span class="pill" style="background:#9aa4b2"></span>ground</td></tr>
+  </table>
+
+  <div class="note">
+    <b>About the labels.</b> This module names the SPI bus the I²C way: <code>scl</code> is the SPI
+    <b>clock</b> (what other boards call SCK) and <code>sda</code> is the SPI <b>data</b> (MOSI).
+    There is <b>no MISO/SDO</b> pin — the display is write-only, which is fine (the firmware sets
+    <code>TFT_MISO = -1</code>).
+    <br><br>
+    <b>Inputs.</b> The board provides the rotary encoder (<code>a</code>, <code>b</code>,
+    <code>push</code>) and one button (<code>K0</code>). Controls: rotate = navigate · push = Enter ·
+    K0 short = Back · K0 long = Home. (<code>K0</code> uses the ESP32's internal pull-up, active-low.)
+    <br><br>
+    <b>Match by label, not position</b> — connect each wire to the labeled pad on your module.
+    <br><br>
+    <b>Strapping pins:</b> GPIO2 and GPIO15 are boot-strapping pins. They work fine for DC/backlight
+    here, but if the board ever refuses to flash, briefly disconnect them during upload.
+    <br><br>
+    <b>Power:</b> if the backlight draws more current than GPIO15 can supply, drive <code>blk</code>
+    through a small NPN transistor, or tie it to 3V3 for always-on (you then lose software dimming).
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vedic Clock (ESP32-C3 Super Mini) — Wiring</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background:#0e1116; color:#e6e6e6; margin:0; padding:24px; }
+  h1 { color:#ffb24d; margin:0 0 4px; }
+  .sub { color:#9aa4b2; margin:0 0 20px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  table { border-collapse:collapse; width:100%; margin-top:8px; font-size:14px; }
+  th,td { border:1px solid #2a3340; padding:8px 10px; text-align:left; }
+  th { background:#1a2230; color:#ffb24d; }
+  td.c { font-family:ui-monospace, Menlo, Consolas, monospace; }
+  .note { background:#1a2230; border-left:4px solid #ffb24d; padding:12px 16px; margin-top:20px; border-radius:6px; }
+  .pill { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin-right:6px; }
+  code { background:#1a2230; padding:1px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Vedic Clock — ESP32-C3 Super Mini wiring</h1>
+  <p class="sub">2.4&quot; ST7789 320&times;240 SPI TFT + EC11 encoder combo module &middot; ESP32-C3 Super Mini</p>
+
+  <table>
+    <tr><th>Module pin</th><th>Meaning</th><th>ESP32-C3 GPIO</th><th>Wire</th></tr>
+    <tr><td class="c">scl</td><td>SPI clock (SCK)</td><td class="c">GPIO4</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">sda</td><td>SPI data (MOSI)</td><td class="c">GPIO6</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">cs</td><td>chip select</td><td class="c">GPIO7</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">dc</td><td>data / command</td><td class="c">GPIO5</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">res</td><td>reset</td><td class="c">GPIO10</td><td><span class="pill" style="background:#7bdc8a"></span>SPI</td></tr>
+    <tr><td class="c">blk</td><td>backlight (PWM)</td><td class="c">GPIO3</td><td><span class="pill" style="background:#c08bff"></span>PWM</td></tr>
+    <tr><td class="c">a</td><td>encoder A</td><td class="c">GPIO0</td><td><span class="pill" style="background:#4da3ff"></span>encoder</td></tr>
+    <tr><td class="c">b</td><td>encoder B</td><td class="c">GPIO1</td><td><span class="pill" style="background:#4da3ff"></span>encoder</td></tr>
+    <tr><td class="c">push</td><td>encoder switch → <b>Enter</b></td><td class="c">GPIO20 (RX)</td><td><span class="pill" style="background:#4da3ff"></span>encoder</td></tr>
+    <tr><td class="c">K0</td><td>button → <b>Back</b> (short) / <b>Home</b> (long)</td><td class="c">GPIO21 (TX)</td><td><span class="pill" style="background:#ffd24d"></span>button</td></tr>
+    <tr><td class="c">vcc</td><td>power</td><td class="c">3V3</td><td><span class="pill" style="background:#ff5a5a"></span>power</td></tr>
+    <tr><td class="c">gnd</td><td>ground</td><td class="c">GND</td><td><span class="pill" style="background:#9aa4b2"></span>ground</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Why these pins.</b> The C3 Super Mini exposes ~13 GPIOs. We use the 10 non-strapping pins and
+    keep the strapping pins (<code>GPIO2, GPIO8, GPIO9</code>) free. <code>GPIO20/21</code> are the
+    UART RX/TX pads — they're free to use as the two buttons because this board logs over
+    <b>native USB</b> (USB-CDC), not UART. The encoder/K0 use the C3's internal pull-ups (active-low).
+    <br><br>
+    <b>Power the TFT from 3V3</b> (not 5V) — the C3 is a 3.3 V part. If the backlight draws more than
+    GPIO3 can source, drive <code>blk</code> via a small NPN transistor or tie it to 3V3 (losing
+    software dimming).
+    <br><br>
+    <b>SPI speed:</b> the C3 routes SPI through its GPIO matrix; this build uses 27 MHz for reliable
+    jumper wiring. Raise to 40 MHz in <code>TFT_eSPI</code> if your wiring is short and clean.
+    <br><br>
+    <b>Serial:</b> enable <b>USB CDC On Boot</b> in the Arduino IDE so the Serial Monitor works over
+    the USB-C port.
+  </div>
+</div>
+</body>
+</html>
